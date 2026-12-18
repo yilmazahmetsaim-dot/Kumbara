@@ -159,6 +159,7 @@ input{font-size:16px;min-height:50px;border:1px solid var(--line);border-radius:
 <form id="frm">
   <h2 id="fTitle">Yeni işlem</h2>
   <div id="caseF" style="display:grid;gap:14px">
+    <label>Tarih<input id="fDate" type="date"></label>
     <label>Satış (€)<input id="fSale" type="number" inputmode="decimal" min="0" step="0.01" class="big"></label>
     <label>Kazancımız (€)<input id="fEarn" type="number" inputmode="decimal" min="0" step="0.01" class="big"></label>
   </div>
@@ -247,7 +248,7 @@ function openForm(type,x){
   kind=type;editId=x?x.id:null;const v=type==='vaka';
   $('fTitle').textContent=(x?'Düzenle':'Yeni')+(v?' işlem':' reklam');
   $('caseF').style.display=v?'grid':'none';$('adF').style.display=v?'none':'grid';
-  $('fSale').value=x?x.sale:'';$('fEarn').value=x?x.earn:'';$('fAmt').value=x?x.amount:'';
+  $('fDate').value=x?.date||today();$('fSale').value=x?x.sale:'';$('fEarn').value=x?x.earn:'';$('fAmt').value=x?x.amount:'';
   $('fSale').required=v;$('fEarn').required=v;$('fAmt').required=!v;
   $('fDel').hidden=!x;$('dlg').showModal();
   setTimeout(()=>(v?$('fSale'):$('fAmt')).focus(),50);
@@ -263,7 +264,7 @@ $('frm').addEventListener('submit',async e=>{
   e.preventDefault();
   const old=editId?items.find(i=>i.id===editId):null,v=kind==='vaka';
   const doc={id:editId||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),type:kind,created:old?.created||Date.now(),date:'',sale:0,earn:0,amount:0};
-  if(v){doc.date=old?.date||today();doc.sale=num($('fSale').value);doc.earn=num($('fEarn').value)}
+  if(v){doc.date=$('fDate').value||today();doc.sale=num($('fSale').value);doc.earn=num($('fEarn').value)}
   else{doc.date=old?.date||today();doc.amount=num($('fAmt').value)}
   const go=e.submitter;if(go)go.disabled=true;
   if(await save(doc)){$('dlg').close();toast(editId?'Güncellendi':(v?'İşlem eklendi':'Reklam eklendi'))}
