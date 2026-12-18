@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AN Kumbara">
+<meta name="theme-color" content="#f8f4ff">
+<title>AN Kumbara</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23d4a24c'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%233b0d22' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%233b0d22'%3EAN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#f8f4ff,#f8f4ff);--ink:light-dark(#2d2a4a,#f3edff);--card:light-dark(#ffffff,#2a2648);--line:light-dark(#e6dcff,#3d3766);--mut:light-dark(#7d76a6,#aaa3d6);--sun:#ffc93c;--sun2:#f2a516;--coral:#ff7a8a;--hero:light-dark(#ffffff,#2a2648)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"Baloo 2",Nunito,sans-serif;font-weight:500;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:16px;min-height:44px;padding:0 18px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#lock{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;padding:24px}
+#lock .box{width:min(340px,100%);text-align:center}
+#lock svg{width:84px;height:84px}
+#lock h2{font-size:28px;font-weight:800;margin:10px 0 4px}
+#lock p{color:var(--mut);margin:0 0 16px}
+#pin{font-family:"Baloo 2",Nunito,sans-serif;font-size:34px;letter-spacing:.5em;text-align:center;padding-left:.5em}
+#pinGo{width:100%;min-height:54px;margin-top:12px;background:var(--coral);color:#fff;font-size:18px;font-weight:800;border-radius:18px}
+#pinErr{color:#e2556a;font-weight:700;min-height:1.5em;margin-top:8px}
+</style>
+<div id="lock"><form class="box" id="pinF">
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="29" fill="#f2a516"/><circle cx="32" cy="31" r="29" fill="#ffc93c"/><circle cx="32" cy="31" r="23" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="24" fill="#2d2a4a">AN</text></svg>
+<h2 id="pinT">AN Kumbara</h2><p id="pinS">Yükleniyor…</p>
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Şifre">
+<button id="pinGo" type="submit">Aç</button><div id="pinErr"></div>
+</form></div>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:46px;flex:none}
+header h1{font-size:28px;line-height:1;white-space:nowrap;letter-spacing:-.01em}
+header h1{font-weight:800}header h1 i{font-style:normal;color:var(--coral)}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}#inst{min-height:34px;padding:0 12px;font-size:13px;border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 2px 0 var(--line)}#sync{font-size:12px;color:var(--mut);text-align:end;line-height:1.3;max-width:10em}
+</style>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="34" r="29" fill="#f2a516"/>
+      <circle cx="32" cy="31" r="29" fill="#ffc93c"/>
+      <circle cx="32" cy="31" r="23" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+      <text x="32" y="40" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="24" fill="#2d2a4a" letter-spacing="-.5">AN</text>
+      
+    </svg>
+    <h1>AN <i>Kumbara</i></h1>
+  </div>
+  <div class="hr"><span id="sync">Yükleniyor…</span></div>
+</header>
+
+<style>
+.hero{background:var(--hero);color:var(--ink);border-radius:32px;padding:16px 18px 22px;text-align:center;margin-bottom:14px;box-shadow:0 10px 30px light-dark(rgba(110,80,200,.12),rgba(0,0,0,.3))}
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:2px}
+.seg button{min-height:38px;padding:0 16px;border-radius:999px;background:transparent;color:inherit;font-weight:500;font-size:14px;opacity:.8}
+.seg button[aria-pressed=true]{background:var(--coral);color:#fff;opacity:1;font-weight:800}
+#jar{width:min(230px,62vw);height:auto;display:block;margin:12px auto 4px}
+.lbl{font-size:15px;font-weight:700;color:var(--mut);margin-top:2px}
+#total{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:clamp(44px,12vw,60px);line-height:1;margin:6px 0 6px;color:var(--ink)}
+#total.neg{color:var(--coral)}
+#calc{font-size:14px;color:var(--mut)}
+@keyframes drop{0%{transform:translateY(-120px);opacity:0}60%{opacity:1}85%{transform:translateY(3px)}100%{transform:translateY(0)}}
+.new{animation:drop .7s cubic-bezier(.3,.7,.4,1) both}
+</style>
+<section class="hero" aria-label="Kumbara">
+  <div class="seg" role="group" aria-label="Dönem" id="tabs">
+    <button type="button" data-p="bu" aria-pressed="true">Bu ay</button><button type="button" data-p="gecen" aria-pressed="false">Geçen ay</button><button type="button" data-p="tum" aria-pressed="false">Tümü</button>
+  </div>
+  <svg id="jar" viewBox="0 0 220 250" aria-hidden="true">
+    <defs>
+      <clipPath id="inside"><path d="M58 66h104c18 0 30 14 30 32v100c0 22-16 38-38 38H66c-22 0-38-16-38-38V98c0-18 12-32 30-32z"/></clipPath>
+    </defs>
+    <path d="M58 66h104c18 0 30 14 30 32v100c0 22-16 38-38 38H66c-22 0-38-16-38-38V98c0-18 12-32 30-32z" fill="#e9f6ff" fill-opacity=".75"/>
+    <g id="coins" clip-path="url(#inside)"></g>
+    <path d="M58 66h104c18 0 30 14 30 32v100c0 22-16 38-38 38H66c-22 0-38-16-38-38V98c0-18 12-32 30-32z" fill="none" stroke="#2d2a4a" stroke-width="4"/>
+    <path d="M44 104v50" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    <path d="M44 166v8" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    <rect x="54" y="40" width="112" height="28" rx="12" fill="#ff7a8a" stroke="#2d2a4a" stroke-width="4"/>
+    <rect x="94" y="49" width="32" height="7" rx="3.5" fill="#2d2a4a"/>
+    
+    <g id="face" transform="translate(0,-16)">
+      <circle cx="88" cy="112" r="5.5" fill="#2d2a4a"/><circle cx="132" cy="112" r="5.5" fill="#2d2a4a"/>
+      <circle cx="90" cy="110" r="1.8" fill="#fff"/><circle cx="134" cy="110" r="1.8" fill="#fff"/>
+      <ellipse cx="76" cy="126" rx="9" ry="5.5" fill="#ff9aa8" opacity=".75"/><ellipse cx="144" cy="126" rx="9" ry="5.5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M100 122q10 10 20 0" fill="none" stroke="#2d2a4a" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <text id="jarEmpty" x="110" y="200" text-anchor="middle" fill="#7d76a6" font-size="14" font-weight="700" font-family="Nunito,sans-serif">Beni doldurun!</text>
+  </svg>
+  <div class="lbl" id="plbl">Toplam kazancımız</div>
+  <div id="total">€0</div>
+  <div id="calc"></div>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.acts button{min-height:58px;font-size:18px;font-weight:800;border-radius:20px}
+#addCase{background:var(--sun);color:#2d2a4a;box-shadow:0 4px 0 var(--sun2)}
+#addAd{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.st{background:var(--card);border-radius:22px;padding:14px 16px}
+.st span{display:block;font-size:13px;color:var(--mut)}
+.st b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;font-size:26px;line-height:1.15;margin-top:2px}
+</style>
+<div class="acts"><button id="addCase" type="button">+ İşlem</button><button id="addAd" type="button">+ Reklam</button></div>
+<div class="stats" id="stats"></div>
+
+<style>
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.lh h2{font-size:24px;font-weight:800}
+#copy{background:var(--card);border:0;min-height:40px;font-size:14px;font-weight:500}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:24px;overflow:hidden}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+li:first-child{border-top:0}
+.dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800}
+.dot.v{background:var(--sun);color:#2d2a4a}
+.dot.r{background:#ffe1e5;color:#e2556a}
+.it b{display:block;font-weight:600}
+.it small{color:var(--mut);font-size:13px}
+.amt{font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;font-size:19px;white-space:nowrap}
+.amt.m{color:var(--mut)}
+.empty{padding:22px;text-align:center;color:var(--mut);cursor:default;display:block}
+</style>
+<div class="lh"><h2>Girişler</h2><button id="copy" type="button">Özeti kopyala</button></div>
+<ul id="list"></ul>
+</div>
+
+<style>
+dialog{border:0;border-radius:24px;padding:0;width:min(420px,calc(100vw - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(45,42,74,.45)}
+form{padding:22px;display:grid;gap:14px}
+form h2{font-size:26px;font-weight:800}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input{font-size:16px;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);width:100%}
+.big{font-family:"Baloo 2",Nunito,sans-serif;font-size:26px}
+.fb{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+.fb .go{background:var(--coral);color:#fff;flex:1}
+.fb .no{background:transparent;border:1px solid var(--line)}
+.fb .del{background:transparent;color:#e2556a;border:1px solid #e2556a}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2d2a4a;color:#fff;border-radius:16px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.3);max-width:calc(100vw - 24px);z-index:9}
+#toast button{background:var(--sun);color:#2d2a4a;min-height:38px}
+</style>
+<dialog id="dlg">
+<form id="frm">
+  <h2 id="fTitle">Yeni işlem</h2>
+  <div id="caseF" style="display:grid;gap:14px">
+    <label>Tarih<input id="fDate" type="date"></label>
+    <label>Satış (€)<input id="fSale" type="number" inputmode="decimal" min="0" step="0.01" class="big"></label>
+    <label>Kazancımız (€)<input id="fEarn" type="number" inputmode="decimal" min="0" step="0.01" class="big"></label>
+  </div>
+  <label id="adF">Tutar (€)<input id="fAmt" type="number" inputmode="decimal" min="0" step="0.01" class="big"></label>
+  <div class="fb">
+    <button class="del" id="fDel" type="button" hidden>Sil</button>
+    <button class="no" id="fCancel" type="button">Vazgeç</button>
+    <button class="go" type="submit">Kaydet</button>
+  </div>
+</form>
+</dialog>
+
+<div id="toast" role="status"><span id="tMsg"></span><button id="tUndo" type="button">Geri al</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const API='https://script.google.com/macros/s/AKfycbzOQ_-M0M-zNUgHpESMbzp8c8pcyB99O_RIxTX-htsvYh9G2iRASRgd4tj55Vctb5M2/exec';
+const run=async(fn,...a)=>{const b={action:fn};if(fn==='setPin')b.pin=a[0];else if(fn!=='hasPin'){b.pin=a[0];if(fn==='save')b.e=a[1];if(fn==='remove')b.id=a[1]}
+const r=await fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});
+const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data};
+const eur=n=>{const r=Math.round(n*100)/100;return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'EUR',minimumFractionDigits:r%1?2:0,maximumFractionDigits:2}).format(r)};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const ayAd=k=>AY[+k.slice(5,7)-1]+' '+k.slice(0,4);
+const fmtD=s=>{const[y,m,d]=String(s).split('-');return +d+' '+(AY[+m-1]||'')};
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+const curKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const prevKey=()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+let items=[],period='bu',PIN='',editId=null,kind='vaka',lastDel=null,lastCoins=-1,busy=false;
+try{PIN=localStorage.getItem('an_pin')||''}catch(e){}
+
+const inP=x=>period==='tum'||String(x.date||'').slice(0,7)===(period==='bu'?curKey():prevKey());
+function sums(a){const s={n:0,sale:0,earn:0,ad:0};for(const x of a){if(x.type==='vaka'){s.n++;s.sale+=num(x.sale);s.earn+=num(x.earn)}else s.ad+=num(x.amount)}s.net=s.earn-s.ad;return s}
+const pName=()=>period==='tum'?'tüm zamanlar':period==='bu'?ayAd(curKey()):ayAd(prevKey());
+
+function drawCoins(n){
+  const g=$('coins'),shown=Math.min(n,35),per=7,r=10.5,base=224;
+  let out='';
+  for(let i=0;i<shown;i++){
+    const row=Math.floor(i/per),c=i%per,off=row%2?r:0;
+    const x=46+off+c*(r*2+1)+((i*37)%5)-2,y=base-row*(r*1.7)-((i*13)%3);
+    if(x>182)continue;
+    const cls=(lastCoins>=0&&i>=lastCoins)?' class="new"':'';
+    out+=`<g${cls}><circle cx="${x}" cy="${y+2}" r="${r}" fill="#f2a516"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffc93c" stroke="#2d2a4a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r-4.5}" fill="none" stroke="#f2a516" stroke-width="2"/></g>`;
+  }
+  g.innerHTML=out;$('jarEmpty').style.display=n?'none':'';lastCoins=shown;
+}
+function render(){
+  for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.p===period);
+  const rows=items.filter(inP),p=sums(rows);
+  $('plbl').textContent='Toplam kazancımız · '+pName();
+  const t=$('total');t.textContent=eur(p.net);t.classList.toggle('neg',p.net<0);
+  $('calc').textContent=p.ad?`Kazanç ${eur(p.earn)} − reklam ${eur(p.ad)}`:(p.n?`${p.n} işlem`:'');
+  drawCoins(Math.max(0,Math.round(p.net/180)));
+  $('stats').innerHTML=[['İşlem',p.n],['Satış',eur(p.sale)],['Kazancımız',eur(p.earn)],['Reklam',eur(p.ad)]].map(([l,v])=>`<div class="st"><span>${l}</span><b>${v}</b></div>`).join('');
+  const L=$('list');L.innerHTML='';
+  const sorted=rows.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+  if(!sorted.length){L.innerHTML='<li class="empty">Bu dönemde giriş yok</li>';return}
+  for(const x of sorted){
+    const v=x.type==='vaka',li=document.createElement('li');
+    li.dataset.id=x.id;li.tabIndex=0;li.setAttribute('role','button');
+    li.innerHTML=`<div class="dot ${v?'v':'r'}">${v?'€':'−'}</div><div class="it"><b></b><small></small></div><div class="amt ${v?'':'m'}"></div>`;
+    li.querySelector('b').textContent=v?'İşlem':'Reklam';
+    li.querySelector('small').textContent=fmtD(x.date)+(v?' · satış '+eur(num(x.sale)):'');
+    li.querySelector('.amt').textContent=(v?'+':'−')+eur(v?num(x.earn):num(x.amount));
+    L.appendChild(li);
+  }
+}
+function toast(m,u){$('tMsg').textContent=m;$('tUndo').style.display=u?'':'none';const t=$('toast');t.style.display='flex';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',5000)}
+function errMsg(e){const m=String(e&&e.message||e);if(m.includes('BADPIN')){lockShow('Şifre değişmiş, tekrar gir');return 'Şifre yanlış'}return 'Bağlantı sorunu, tekrar dene'}
+
+async function load(quiet){
+  if(busy)return;busy=true;if(!quiet)$('sync').textContent='Yükleniyor…';
+  try{items=await run('list',PIN);$('sync').textContent='Kayıtlı ✓';render()}
+  catch(e){$('sync').textContent='Bağlanılamadı';errMsg(e)}
+  busy=false;
+}
+async function save(doc){
+  try{await run('save',PIN,doc);const i=items.findIndex(x=>x.id===doc.id);if(i>=0)items[i]=doc;else items.push(doc);render();return true}
+  catch(e){toast(errMsg(e));return false}
+}
+
+function openForm(type,x){
+  kind=type;editId=x?x.id:null;const v=type==='vaka';
+  $('fTitle').textContent=(x?'Düzenle':'Yeni')+(v?' işlem':' reklam');
+  $('caseF').style.display=v?'grid':'none';$('adF').style.display=v?'none':'grid';
+  $('fDate').value=x?.date||today();$('fSale').value=x?x.sale:'';$('fEarn').value=x?x.earn:'';$('fAmt').value=x?x.amount:'';
+  $('fSale').required=v;$('fEarn').required=v;$('fAmt').required=!v;
+  $('fDel').hidden=!x;$('dlg').showModal();
+  setTimeout(()=>(v?$('fSale'):$('fAmt')).focus(),50);
+}
+$('addCase').addEventListener('click',()=>openForm('vaka'));
+$('addAd').addEventListener('click',()=>openForm('reklam'));
+$('fCancel').addEventListener('click',()=>$('dlg').close());
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;period=b.dataset.p;lastCoins=-1;render()});
+const pick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;const x=items.find(i=>i.id===li.dataset.id);if(x)openForm(x.type,x)};
+$('list').addEventListener('click',pick);
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter')pick(e)});
+$('frm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const old=editId?items.find(i=>i.id===editId):null,v=kind==='vaka';
+  const doc={id:editId||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),type:kind,created:old?.created||Date.now(),date:'',sale:0,earn:0,amount:0};
+  if(v){doc.date=$('fDate').value||today();doc.sale=num($('fSale').value);doc.earn=num($('fEarn').value)}
+  else{doc.date=old?.date||today();doc.amount=num($('fAmt').value)}
+  const go=e.submitter;if(go)go.disabled=true;
+  if(await save(doc)){$('dlg').close();toast(editId?'Güncellendi':(v?'İşlem eklendi':'Reklam eklendi'))}
+  if(go)go.disabled=false;
+});
+$('fDel').addEventListener('click',async()=>{
+  const x=items.find(i=>i.id===editId);if(!x)return;
+  try{await run('remove',PIN,x.id);items=items.filter(i=>i.id!==x.id);lastDel=x;$('dlg').close();render();toast('Silindi',true)}catch(e){toast(errMsg(e))}
+});
+$('tUndo').addEventListener('click',async()=>{if(lastDel&&await save(lastDel)){lastDel=null;toast('Geri alındı')}});
+$('copy').addEventListener('click',async()=>{
+  const p=sums(items.filter(inP));
+  const txt=`AN Kumbara · ${pName()}\nToplam kazancımız: ${eur(p.net)}\nİşlem: ${p.n}\nSatış: ${eur(p.sale)}\nKazanç: ${eur(p.earn)}\nReklam: ${eur(p.ad)}`;
+  try{await navigator.clipboard.writeText(txt);toast('Özet kopyalandı')}catch(e){toast('Kopyalanamadı')}
+});
+
+let hasPin=true;
+function lockShow(msg){$('lock').style.display='grid';$('pinS').textContent=hasPin?'4 haneli şifreyi gir':'İlk açılış: ikinizin kullanacağı 4 haneli bir şifre belirle';$('pinGo').textContent=hasPin?'Aç':'Şifreyi belirle';$('pinErr').textContent=msg||'';$('pin').value='';setTimeout(()=>$('pin').focus(),50)}
+$('pinF').addEventListener('submit',async e=>{
+  e.preventDefault();const v=$('pin').value.trim();
+  if(!/^\d{4}$/.test(v)){$('pinErr').textContent='4 rakam gir';return}
+  $('pinGo').disabled=true;
+  try{
+    if(!hasPin){await run('setPin',v);hasPin=true}
+    items=await run('list',v);PIN=v;try{localStorage.setItem('an_pin',v)}catch(x){}
+    $('lock').style.display='none';$('sync').textContent='Kayıtlı ✓';render();
+  }catch(err){$('pinErr').textContent=String(err&&err.message||err).includes('BADPIN')?'Şifre yanlış':'Bağlantı sorunu, tekrar dene'}
+  $('pinGo').disabled=false;
+});
+
+render();
+(async()=>{
+  try{hasPin=await run('hasPin')}catch(e){$('pinS').textContent='Bağlanılamadı, sayfayı yenile';return}
+  if(hasPin&&PIN){try{items=await run('list',PIN);$('lock').style.display='none';$('sync').textContent='Kayıtlı ✓';render();return}catch(e){}}
+  lockShow();
+})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PIN&&$('lock').style.display==='none')load(true)});
+setInterval(()=>{if(!document.hidden&&PIN&&$('lock').style.display==='none')load(true)},30000);
+}
+</script>
+</body>
+</html>
